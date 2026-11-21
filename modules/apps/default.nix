@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 let
   inherit (lib) mkEnableOption;
   apps = config.my.apps;
@@ -35,6 +35,10 @@ in
         message = "my.apps.${name} requires my.desktop";
       })
       [ "edge" "chrome" "antigravity" "wechat" "qq" "telegram" "mpv" "vlc" "obs" "vscode" "anki" "obsidian" ];
+
+    nixpkgs.overlays = lib.optionals apps.antigravity.enable [
+      inputs.antigravity-nix.overlays.default
+    ];
 
     programs.nix-ld.enable = apps.nixLd.enable;
     programs.appimage = { enable = apps.appimage.enable; binfmt = apps.appimage.enable; };

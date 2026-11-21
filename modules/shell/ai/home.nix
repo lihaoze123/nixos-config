@@ -54,7 +54,7 @@ lib.mkIf osConfig.my.shell.ai.enable {
   home.packages = with pkgs; [
     claude-code
     codex
-    llm-agents.antigravity-cli
+    google-antigravity-cli
 
     (claude_alt_models_modified {
       name = "dscc";

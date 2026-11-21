@@ -9,7 +9,7 @@ in
     nixpkgs.overlays = lib.optionals cfg.enable [
       inputs.claude-code.overlays.default
       inputs.codex-code.overlays.default
-      inputs.llm-agents.overlays.shared-nixpkgs
+      inputs.antigravity-nix.overlays.default
     ];
     my.home = ./home.nix;
   };

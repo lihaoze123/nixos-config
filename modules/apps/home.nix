@@ -1,11 +1,11 @@
-{ lib, pkgs, osConfig, inputs, ... }:
+{ lib, pkgs, osConfig, ... }:
 let
   cfg = osConfig.my.apps;
   # Application switch -> packages it installs.
   packages = with pkgs; {
     edge = [ microsoft-edge ];
     chrome = [ google-chrome ];
-    antigravity = [ inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-hub ];
+    antigravity = [ google-antigravity ];
     wechat = [ wechat ];
     qq = [ qq ];
     telegram = [ telegram-desktop ];
