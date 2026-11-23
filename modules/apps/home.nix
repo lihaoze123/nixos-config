@@ -14,6 +14,7 @@ let
     ffmpeg = [ ffmpeg ];
     anki = [ anki ];
     obsidian = [ obsidian ];
+    misterDownloadManager = [ nur.repos.lihaoze123.misterdownloadmanager ];
     typesetting = [ typst pandoc tectonic ];
   };
 in

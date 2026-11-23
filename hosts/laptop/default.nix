@@ -18,6 +18,7 @@
       obs.enable = true;
       ytDlp.enable = true;
       ffmpeg.enable = true;
+      misterDownloadManager.enable = true;
       steam.enable = true;
     };
     desktop = {

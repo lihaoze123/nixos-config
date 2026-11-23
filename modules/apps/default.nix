@@ -21,6 +21,7 @@ in
     vscode.enable = mkEnableOption "VS Code with Vim, Dracula, Tinymist, LaTeX Workshop, CodeSnap and the Chinese language pack";
     anki.enable = mkEnableOption "Anki";
     obsidian.enable = mkEnableOption "Obsidian";
+    misterDownloadManager.enable = mkEnableOption "Mister Download Manager";
     typesetting.enable = mkEnableOption "Typst, Pandoc and Tectonic";
     wireshark.enable = mkEnableOption "Wireshark with capture permissions";
     appimage.enable = mkEnableOption "AppImage execution support";
@@ -34,7 +35,7 @@ in
         assertion = !apps.${name}.enable || config.my.desktop.enable;
         message = "my.apps.${name} requires my.desktop";
       })
-      [ "edge" "chrome" "antigravity" "wechat" "qq" "telegram" "mpv" "vlc" "obs" "vscode" "anki" "obsidian" ];
+      [ "edge" "chrome" "antigravity" "wechat" "qq" "telegram" "mpv" "vlc" "obs" "vscode" "anki" "obsidian" "misterDownloadManager" ];
 
     nixpkgs.overlays = lib.optionals apps.antigravity.enable [
       inputs.antigravity-nix.overlays.default
