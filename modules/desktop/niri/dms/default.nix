@@ -67,6 +67,44 @@ let
       done
     '';
   };
+  # `dms screenshot window` drops alpha and turns CSD shadows/rounded margins
+  # black; capture with niri's native RGBA screenshot-window, then open it in
+  # Quick Capture's editor via IPC.
+  windowCapture = pkgs.writeShellApplication {
+    name = "dms-window-capture";
+    runtimeInputs = [ pkgs.coreutils pkgs.niri cfg.package ];
+    text = ''
+      tmp="/tmp/niri_window_capture_$(date +%s%N)_$$.png"
+      cleanup() {
+        rm -f "$tmp"
+      }
+      trap cleanup EXIT
+
+      niri msg action screenshot-window --write-to-disk true --path "$tmp" >/dev/null
+
+      prev_size=0
+      i=0
+      while [ "$i" -lt 60 ]; do
+        if [ -s "$tmp" ]; then
+          size=$(stat -c %s "$tmp" 2>/dev/null || echo 0)
+          if [ "$size" -gt 0 ] && [ "$size" = "$prev_size" ]; then
+            break
+          fi
+          prev_size=$size
+        fi
+        sleep 0.03
+        i=$((i + 1))
+      done
+
+      if [ ! -s "$tmp" ]; then
+        exit 1
+      fi
+
+      dms ipc call quickCapture openImage "$tmp" edit >/dev/null
+      # Allow Quick Capture's async cp to finish reading the temp file before cleanup.
+      sleep 1
+    '';
+  };
 in
 {
   imports = [ inputs.dms.homeModules.dank-material-shell ./plugins.nix ];
@@ -98,6 +136,7 @@ in
       pkgs.adw-gtk3
       # CPU recording backend for Quick Capture.
       pkgs.wf-recorder
+      windowCapture
     ];
 
     # Install both Qt control tools, leaving their writable settings to DMS.

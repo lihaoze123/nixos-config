@@ -105,7 +105,7 @@ python3 ~/.config/niri/scratchpad.py release
 
 剪贴板历史由 DMS 自带的服务记录。
 截图快捷键通过 IPC 调用已安装并启用的 `quickCapture` 插件，与状态栏部件
-使用同一套截图和编辑功能，覆盖基础配置中的 Niri 原生截图快捷键。
+使用同一套截图和编辑功能，覆盖基础配置中的 Niri 原生截图快捷键；其中 `Alt+Print` 通过 `dms-window-capture` 调用 Niri 原生 `screenshot-window` 保留透明通道后再经 `openImage` IPC 传入编辑器，避免 `dms screenshot window` 丢失 Alpha 通道导致透明边缘变黑。
 小鹤功能由独立仓库 [dms-xhup](https://github.com/lihaoze123/dms-xhup) 的 DMS 插件提供，在 fcitx5 模块中部署，
 用法见 [反查](../../fcitx5/docs/xhup-lookup.md) 与 [加词](../../fcitx5/docs/add-user-word.md)。
 语音热词使用本仓库的 [VoCoType 热词插件](../../fcitx5/dms-hotwords/README.md)，
