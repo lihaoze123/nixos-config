@@ -23,7 +23,10 @@
       input.vtype.enable = true;
     };
     hardware.cachyos.enable = true;
-    network.proxy.backend = "dae";
+    network = {
+      proxy.backend = "dae";
+      tailscale.enable = true;
+    };
     virtualisation = {
       docker.enable = true;
       libvirt.enable = true;
