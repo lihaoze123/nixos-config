@@ -62,6 +62,10 @@
       url = "github:VallierDev/uu-remote-linux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    kiri = {
+      url = "github:libracoder/kiri";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, ... }@inputs:

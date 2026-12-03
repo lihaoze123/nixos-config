@@ -16,7 +16,16 @@ in
     };
     network.tailscale.enable = on;
     services.aria2.enable = on;
-    virtualisation.docker.enable = on;
+    virtualisation = {
+      docker = {
+        enable = on;
+        backend = lib.mkDefault "kiri";
+      };
+      distrobox = {
+        enable = on;
+        backend = lib.mkDefault "docker";
+      };
+    };
     apps = {
       wireshark.enable = on;
       appimage.enable = on;

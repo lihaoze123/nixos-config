@@ -28,7 +28,14 @@
       tailscale.enable = true;
     };
     virtualisation = {
-      docker.enable = true;
+      docker = {
+        enable = true;
+        backend = "kiri";
+      };
+      distrobox = {
+        enable = true;
+        backend = "docker";
+      };
       libvirt.enable = true;
     };
   };

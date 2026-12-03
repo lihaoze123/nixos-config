@@ -33,5 +33,5 @@ in
 
   # Docker with NVIDIA support
   hardware.nvidia-container-toolkit.enable = config.my.virtualisation.docker.enable;
-  virtualisation.docker.extraPackages = lib.mkIf config.my.virtualisation.docker.enable [ pkgs.nvidia-container-toolkit ];
+  virtualisation.docker.extraPackages = lib.mkIf (config.my.virtualisation.docker.enable && config.my.virtualisation.docker.backend == "docker") [ pkgs.nvidia-container-toolkit ];
 }

@@ -716,6 +716,26 @@
         "type": "github"
       }
     },
+    "kiri": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796211868,
+        "narHash": "sha256-nURsb40WgONVNUOJxY53w1TrHnajJoCk138Sc316W8g=",
+        "owner": "libracoder",
+        "repo": "kiri",
+        "rev": "f3dd7968f63a1f3d12ecf90085039f91daee2ee1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "libracoder",
+        "repo": "kiri",
+        "type": "github"
+      }
+    },
     "niri-src": {
       "flake": false,
       "locked": {
@@ -1119,6 +1139,7 @@
         "dms": "dms",
         "geodb": "geodb",
         "home-manager": "home-manager",
+        "kiri": "kiri",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_6",
