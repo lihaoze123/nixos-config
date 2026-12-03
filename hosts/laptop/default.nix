@@ -45,6 +45,7 @@
     };
     hardware.cachyos.enable = true;
     network.proxy.backend = "dae";
+    services.uuRemote.enable = true;
     virtualisation = {
       libvirt.enable = true;
       waydroid.enable = true;

@@ -499,6 +499,27 @@
         "type": "github"
       }
     },
+    "flake-parts_4": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "uu-remote-linux",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793576659,
+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -1105,6 +1126,7 @@
         "nur-desktop": "nur-desktop",
         "ragenix": "ragenix",
         "rust-overlay": "rust-overlay_3",
+        "uu-remote-linux": "uu-remote-linux",
         "vocotype": "vocotype",
         "xwayland-satellite": "xwayland-satellite"
       }
@@ -1291,6 +1313,21 @@
         "type": "github"
       }
     },
+    "systems_9": {
+      "locked": {
+        "lastModified": 1689347949,
+        "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
+        "owner": "nix-systems",
+        "repo": "default-linux",
+        "rev": "31732fcf5e8fea42e59c2488ad31a0e651500f68",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default-linux",
+        "type": "github"
+      }
+    },
     "utils": {
       "inputs": {
         "systems": "systems_5"
@@ -1306,6 +1343,28 @@
       "original": {
         "owner": "numtide",
         "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "uu-remote-linux": {
+      "inputs": {
+        "flake-parts": "flake-parts_4",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": "systems_9"
+      },
+      "locked": {
+        "lastModified": 1795950429,
+        "narHash": "sha256-uVSdMfm26sc8dnglHcit/75ViAKNSpAmM19s6E4nzxk=",
+        "owner": "VallierDev",
+        "repo": "uu-remote-linux",
+        "rev": "bedbed667e3a82497537ae46d2e6051a5b42b71c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "VallierDev",
+        "repo": "uu-remote-linux",
         "type": "github"
       }
     },

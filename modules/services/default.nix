@@ -1,4 +1,7 @@
 { ... }:
 {
-  imports = [ ./aria2.nix ];
+  imports = [
+    ./aria2.nix
+    ./uu-remote.nix
+  ];
 }
